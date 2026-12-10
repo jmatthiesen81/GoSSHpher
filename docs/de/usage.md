@@ -49,6 +49,7 @@ Beim Bestätigen werden die gewählten Hosts in ihrer bisherigen Datei-Reihenfol
 | `↑`/`↓` am Rand einer Gruppe                                 | Der erste Druck verlässt oder betritt die Gruppe, ohne zu verschieben                                                             |
 | Gruppenkopf ziehen (Ansicht „Wie in der Datei“)              | Verschiebt die ganze Gruppe; beim Ablegen auf einer anderen Gruppe rastet sie davor oder dahinter ein                             |
 | ⊘ am Gruppenkopf                                             | Löst die Gruppe auf (die Hosts bleiben)                                                                                           |
+| ⧉ am Gruppenkopf                                             | Kopiert die Gruppe mit allen Blöcken als „Name (Kopie)“ direkt dahinter                                                           |
 | ▾/▸ am Gruppenkopf                                           | Ein-/Ausklappen                                                                                                                   |
 
 ## Templates

@@ -1,6 +1,6 @@
 import './mocks';
 import {beforeEach, describe, expect, it} from 'vitest';
-import {groupNameError, groupRun, inferGroup, moveGroupTo, markRange, setBlockGroup, toggleMark} from '../src/groups';
+import {copyGroupName, duplicateGroup, groupNameError, groupRun, inferGroup, moveGroupTo, markRange, setBlockGroup, toggleMark} from '../src/groups';
 import {planGroup} from '../src/groupDialog';
 import {S} from '../src/state';
 import {host, load, order} from './helpers';
@@ -145,5 +145,46 @@ describe('markRange', () => {
         expect(markRange(seq, null, 'd')).toEqual(['d']);
         expect(markRange(seq, 'gone', 'd')).toEqual(['d']);
         expect(markRange(seq, 'a', 'x')).toBeNull();
+    });
+});
+
+describe('copyGroupName', () => {
+    it('picks the first free copy name', () => {
+        load(host('a', 'a', 'G'), host('b', 'b', 'G (group.copySuffix)'));
+        expect(copyGroupName('G')).toBe('G (group.copySuffix 2)');
+    });
+    it('shortens long names to stay valid', () => {
+        load();
+        const n = copyGroupName('x'.repeat(80));
+        expect(n.length).toBeLessThanOrEqual(80);
+        expect(groupNameError(n)).toBe('');
+    });
+});
+
+describe('duplicateGroup', () => {
+    it('inserts copies with new ids behind the group and selects the first', async () => {
+        const a = host('a', 'a', 'G');
+        a.headerRaw = 'Host a';
+        a.groupStartRaw = '# [G]';
+        const b = host('b', 'b', 'G');
+        b.groupEndRaw = '# [/G]';
+        b.groupEndTrail = 1;
+        load(host('x', 'x'), a, b, host('y', 'y'));
+        let n = 0;
+        const name = await duplicateGroup('G', async () => `n${++n}`);
+        expect(name).toBe('G (group.copySuffix)');
+        expect(order()).toEqual(['x', 'a:G', 'b:G', 'n1:G (group.copySuffix)', 'n2:G (group.copySuffix)', 'y']);
+        expect(S.selected).toBe('n1');
+        const [c1, c2] = S.config.blocks.slice(4, 6);
+        expect(c1.patterns).toBe('a');
+        expect(c1.entries).toEqual(a.entries);
+        expect(c1.entries).not.toBe(a.entries);
+        expect([c1.headerRaw, c1.groupStartRaw, c2.groupEndRaw, c2.groupEndTrail]).toEqual(['', '', '', 0]);
+        expect(a.headerRaw).toBe('Host a');
+    });
+    it('does nothing for an unknown group', async () => {
+        load(host('a', 'a'));
+        expect(await duplicateGroup('missing', async () => 'n')).toBeNull();
+        expect(order()).toEqual(['a']);
     });
 });

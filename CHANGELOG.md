@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - A short loading screen while the app starts, in the colours of the system theme.
 - The logo stands in front of the app name in the toolbar.
 - Info button (ⓘ) next to the settings: a card with version, update state (with *Check again*), publisher, website, source code, documentation, license, changelog and build details; a dot marks a newer release.
+- Duplicate a group: ⧉ on the group header inserts a copy of all its blocks directly behind it, as a new group named “Name (copy)” (“Name (copy 2)”, … if taken).
+- `scripts/install-linux.sh --icons` reinstalls only the desktop icons, without building the app.
 
 ### Changed
 

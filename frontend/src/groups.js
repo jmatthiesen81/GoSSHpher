@@ -126,6 +126,41 @@ export async function ungroup(name) {
     afterStructureChange(S.selected);
 }
 
+// copyGroupName returns a free name for a copy of a group: "Name (copy)",
+// then "Name (copy 2)", ... shortened so that it stays a valid group name.
+export function copyGroupName(name) {
+    const base = String(name || '').trim();
+    for (let i = 1; ; i++) {
+        const suffix = ` (${i === 1 ? t('group.copySuffix') : `${t('group.copySuffix')} ${i}`})`;
+        const n = base.slice(0, Math.max(1, 80 - suffix.length)).trimEnd() + suffix;
+        if (!groupNameError(n)) return n;
+    }
+}
+
+// duplicateGroup inserts a copy of every block of a group directly behind the
+// group, as a new group, and selects its first block. newId returns a fresh
+// block id (Go.NewID in the app).
+export async function duplicateGroup(name, newId) {
+    const run = groupRun(name);
+    if (!run) return null;
+    const copyName = copyGroupName(name);
+    const copies = [];
+    for (const b of groupMembers(name)) {
+        const c = JSON.parse(JSON.stringify(b));
+        c.id = await newId();
+        c.group = copyName;
+        c.headerRaw = '';
+        c.groupStartRaw = '';
+        c.groupStartPos = 0;
+        c.groupEndRaw = '';
+        c.groupEndTrail = 0;
+        copies.push(c);
+    }
+    S.config.blocks.splice(run[1] + 1, 0, ...copies);
+    afterStructureChange(copies[0].id);
+    return copyName;
+}
+
 export function newGroupFor(b) {
     openGroupDialog({members: b && b.kind !== 'global' ? [b.id] : []});
 }

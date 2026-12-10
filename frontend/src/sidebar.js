@@ -1,8 +1,9 @@
 // Host list: rows in file order or sorted, groups, drag and drop.
 
+import * as Go from '../bindings/gosshpher/app.js';
 import {esc, t, th} from './i18n';
 import {blockAction, connectHost, moveBlockTo, select} from './editor';
-import {groupKey, groupMembers, groupNames, moveGroupTo, renameGroup, setBlockGroup, markRange, toggleGroup, toggleMark, ungroup} from './groups';
+import {duplicateGroup, groupKey, groupMembers, groupNames, moveGroupTo, renameGroup, setBlockGroup, markRange, toggleGroup, toggleMark, ungroup} from './groups';
 import {$, blockIndex, collator, hasPreamble, isGlobalHost, optionValue, preambleHasOptions, S, splitPatterns} from './state';
 import {issuesFor, matchesFilter, worstSeverity} from './sync';
 import {toast} from './ui';
@@ -148,6 +149,7 @@ export function renderSidebar() {
                    <span class="gname">${esc(name)}</span><span class="gcount">${row.count}</span>
                    <span class="gactions">
                      <button data-gact="rename" title="${th('group.edit')}">✎</button>
+                     <button data-gact="dup" title="${th('group.duplicate')}">⧉</button>
                      <button data-gact="template" title="${th('group.saveTemplate')}">☆</button>
                      <button data-gact="ungroup" title="${th('group.ungroup')}">⊘</button>
                    </span>`
@@ -163,6 +165,7 @@ export function renderSidebar() {
                     if (act === 'rename') renameGroup(name);
                     else if (act === 'ungroup') ungroup(name);
                     else if (act === 'template') saveGroupAsTemplate(name);
+                    else if (act === 'dup') duplicateGroup(name, Go.NewID).catch((e) => toast(String(e), 'error'));
                     else if (!ev.target.closest('button')) toggleGroup(name);
                 });
                 if (fileOrder) {

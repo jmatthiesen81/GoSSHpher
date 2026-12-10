@@ -43,6 +43,8 @@
   "group.none": "Ohne Gruppe",
   "group.toggle": "Ein-/ausklappen",
   "group.edit": "Gruppe bearbeiten (Name, Hosts)",
+  "group.duplicate": "Gruppe duplizieren",
+  "group.copySuffix": "Kopie",
   "group.ungroup": "Gruppe auflösen",
   "group.dissolve.title": "Gruppe auflösen?",
   "group.dissolve.text": "Die Gruppe „{name}“ wird entfernt. Die Hosts bleiben erhalten.",

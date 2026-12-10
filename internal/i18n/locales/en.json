@@ -43,6 +43,8 @@
   "group.none": "No group",
   "group.toggle": "Collapse/expand",
   "group.edit": "Edit group (name, hosts)",
+  "group.duplicate": "Duplicate group",
+  "group.copySuffix": "copy",
   "group.ungroup": "Dissolve group",
   "group.dissolve.title": "Dissolve group?",
   "group.dissolve.text": "The group “{name}” will be removed. The hosts are kept.",

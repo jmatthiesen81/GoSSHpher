@@ -49,6 +49,7 @@ On confirmation the selected hosts are moved together, in their current file ord
 | `↑`/`↓` at the edge of a group                  | First press leaves or enters the group without moving                                     |
 | Drag a group header (file order view)           | Moves the whole group; dropping onto another group snaps before/after it                  |
 | ⊘ on a group header                             | Dissolves the group (hosts stay)                                                          |
+| ⧉ on a group header                             | Copies the group with all its blocks as “Name (copy)” directly behind it                  |
 | ▾/▸ on a group header                           | Collapse/expand                                                                           |
 
 ## Templates
