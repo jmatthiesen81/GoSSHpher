@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-10
+
 ### Added
 
 - New app icon and logo (hooded gopher); the README shows the logo in a light and a dark variant.
@@ -106,7 +108,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Safe saving with configurable backups, atomic writes and a conflict check against external changes.
 - User interface in English and German.
 
-[Unreleased]: https://github.com/jmatthiesen81/GoSSHpher/compare/2.0.0...HEAD
+[Unreleased]: https://github.com/jmatthiesen81/GoSSHpher/compare/2.1.0...HEAD
+[2.1.0]: https://github.com/jmatthiesen81/GoSSHpher/compare/2.0.0...2.1.0
 [2.0.0]: https://github.com/jmatthiesen81/GoSSHpher/compare/1.2.1...2.0.0
 [1.2.1]: https://github.com/jmatthiesen81/GoSSHpher/compare/1.2.0...1.2.1
 [1.2.0]: https://github.com/jmatthiesen81/GoSSHpher/compare/1.1.0...1.2.0
